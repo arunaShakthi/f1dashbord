@@ -1,0 +1,190 @@
+<context>
+# Overview  
+The Formula 1 Dashboard is a modern, real-time web application that provides comprehensive Formula 1 race data visualization and analytics. The application solves the problem of fragmented F1 data access by providing a centralized, interactive platform where fans, analysts, and teams can view live race data, historical performance metrics, and detailed telemetry information in an intuitive, weather-adaptive interface.
+
+Target users include F1 enthusiasts, data analysts, racing teams, and sports journalists who need quick access to comprehensive F1 data with real-time updates and advanced visualization capabilities.
+
+# Core Features  
+## Real-time Race Data Visualization
+- Live timing panel with current positions, gaps, and sector times
+- Interactive lap time charts comparing multiple drivers
+- Real-time telemetry data (speed, throttle, brake) over distance
+- Weather-adaptive UI themes based on current track conditions
+
+## Comprehensive Standings & Analytics
+- Driver standings with photos, team colors, and position changes
+- Constructor standings with team logos and performance indicators
+- Historical data comparison and trend analysis
+- Interactive charts and graphs for performance metrics
+
+## Weather-Adaptive User Experience
+- Dynamic theme system adapting to track weather conditions
+- Sunny theme: bright, energetic yellow/orange gradients
+- Cloudy theme: muted gray/blue tones
+- Rainy theme: dark blues with animated raindrop effects
+- Night theme: deep dark with glowing neon accents
+
+## Responsive Design & Navigation
+- Clean, grid-based layout with collapsible sidebar navigation
+- Mobile-friendly responsive design
+- Race selection dropdown and search functionality
+- Smooth animations and transitions using Framer Motion
+
+# User Experience  
+## User Personas
+- **F1 Enthusiasts**: Casual fans wanting quick access to race data and standings
+- **Data Analysts**: Professionals needing detailed telemetry and performance metrics
+- **Racing Teams**: Technical staff requiring real-time data for strategy decisions
+- **Sports Journalists**: Media professionals needing comprehensive race information
+
+## Key User Flows
+1. **Race Overview**: User selects race → views current session info → sees weather conditions → accesses live timing
+2. **Driver Analysis**: User selects drivers → compares lap times → views telemetry data → analyzes performance trends
+3. **Team Comparison**: User views constructor standings → compares team performance → analyzes historical data
+4. **Real-time Monitoring**: User accesses live timing → monitors position changes → views sector times → tracks gaps
+
+## UI/UX Considerations
+- Intuitive navigation with clear visual hierarchy
+- Consistent color coding for teams and drivers
+- Smooth animations and micro-interactions
+- Accessibility compliance for diverse user needs
+- Fast loading times and responsive performance
+</context>
+<PRD>
+# Technical Architecture  
+## System Components
+- **Frontend**: Next.js 14+ with TypeScript, TailwindCSS, Framer Motion, Recharts
+- **Backend**: Go (Golang) with Gin framework for REST API
+- **Data Source**: FastF1 Python library for F1 data extraction
+- **Caching**: Redis for performance optimization
+- **Real-time**: WebSocket connections for live data updates
+
+## Data Models
+- **Race**: {id, name, track, country, date, session_type, weather}
+- **Driver**: {id, name, team, number, photo, nationality, points, position}
+- **Constructor**: {id, name, logo, color, points, position}
+- **LapTime**: {driver_id, lap_number, time, sector_times, position}
+- **Telemetry**: {driver_id, distance, speed, throttle, brake, gear}
+
+## APIs and Integrations
+- **GET /races**: List available races and sessions
+- **GET /race/{id}/overview**: Session info and weather data
+- **GET /race/{id}/drivers**: Driver standings and data
+- **GET /race/{id}/constructors**: Team standings and data
+- **GET /race/{id}/laptimes**: Lap time data for selected drivers
+- **GET /race/{id}/telemetry**: Telemetry data (speed, throttle, brake)
+- **WebSocket /live**: Real-time position and timing updates
+
+## Infrastructure Requirements
+- **Frontend**: Vercel or Netlify for deployment
+- **Backend**: Docker containers on cloud platform (AWS/GCP)
+- **Database**: PostgreSQL for structured data storage
+- **Caching**: Redis for session and data caching
+- **CDN**: CloudFlare for static asset delivery
+
+# Development Roadmap  
+## Phase 1: Foundation & Setup (Weeks 1-2)
+- Project initialization and development environment setup
+- Basic Next.js frontend with TypeScript and TailwindCSS
+- Go backend API structure with Gin framework
+- FastF1 Python integration and data pipeline setup
+- Basic authentication and security implementation
+
+## Phase 2: Core Backend Development (Weeks 3-4)
+- Complete REST API endpoint implementation
+- FastF1 data processing and transformation
+- Database schema design and implementation
+- Caching layer implementation with Redis
+- Error handling and API documentation
+
+## Phase 3: Frontend Core Components (Weeks 5-6)
+- Responsive layout with sidebar navigation
+- Theme system implementation (light/dark + weather-adaptive)
+- Basic dashboard widgets and components
+- API integration and data fetching
+- Mobile responsiveness and accessibility
+
+## Phase 4: Advanced Features (Weeks 7-8)
+- Interactive charts and data visualization
+- Real-time updates with WebSocket integration
+- Advanced telemetry visualization
+- Weather effects and animations
+- Performance optimization and testing
+
+## Phase 5: Polish & Launch (Weeks 9-10)
+- UI/UX refinement and animations
+- Comprehensive testing and bug fixes
+- Performance optimization and monitoring
+- Documentation and deployment
+- User feedback collection and iteration
+
+# Logical Dependency Chain
+## Foundation First (Phase 1)
+- Project setup and basic structure must be completed first
+- Development environment and tooling configuration
+- Basic authentication and security framework
+- Database schema and initial data models
+
+## Backend Before Frontend (Phase 2)
+- API endpoints must be functional before frontend integration
+- Data processing pipeline must be stable
+- Caching and performance optimization in place
+- Error handling and validation implemented
+
+## Core UI Before Advanced Features (Phase 3)
+- Basic layout and navigation must be complete
+- Theme system must be functional
+- Core widgets must be working before advanced visualizations
+- Mobile responsiveness must be implemented early
+
+## Data Integration Before Real-time (Phase 4)
+- Static data display must work before real-time updates
+- Chart components must be functional before live data
+- Performance optimization before adding complex features
+- Testing framework must be in place before advanced features
+
+# Risks and Mitigations  
+## Technical Challenges
+- **Risk**: FastF1 data availability and reliability
+- **Mitigation**: Implement fallback data sources and robust error handling
+
+- **Risk**: Real-time data synchronization complexity
+- **Mitigation**: Use proven WebSocket libraries and implement graceful degradation
+
+- **Risk**: Performance issues with large datasets
+- **Mitigation**: Implement pagination, virtual scrolling, and efficient caching
+
+## MVP Scope Management
+- **Risk**: Feature creep and scope expansion
+- **Mitigation**: Strict MVP definition focusing on core race data and basic visualization
+
+- **Risk**: Over-engineering weather-adaptive themes
+- **Mitigation**: Start with basic light/dark themes, add weather adaptation incrementally
+
+## Resource Constraints
+- **Risk**: Limited F1 data access or API rate limits
+- **Mitigation**: Implement efficient caching and data optimization strategies
+
+- **Risk**: Complex real-time data requirements
+- **Mitigation**: Start with polling-based updates, upgrade to WebSocket later
+
+# Appendix  
+## Research Findings
+- FastF1 library provides comprehensive F1 data including telemetry, lap times, and weather
+- Real-time F1 data is available through official F1 APIs with proper authentication
+- Weather data integration is crucial for accurate track condition representation
+- Mobile-first design is essential for F1 fan engagement
+
+## Technical Specifications
+- **Frontend Bundle Size**: Target < 500KB initial load
+- **API Response Time**: Target < 200ms for cached data, < 2s for fresh data
+- **Real-time Latency**: Target < 1s for live updates
+- **Browser Support**: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+- **Mobile Support**: iOS 14+, Android 10+
+
+## Performance Targets
+- **Lighthouse Score**: 90+ for Performance, Accessibility, Best Practices
+- **Core Web Vitals**: LCP < 2.5s, FID < 100ms, CLS < 0.1
+- **Data Refresh Rate**: 1-5 seconds for live data, 30 seconds for standings
+- **Concurrent Users**: Support 1000+ simultaneous users
+</PRD>
